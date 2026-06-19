@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas Seguras</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="result-container">
+            <span class="label-senha">Senha</span>
+            <input type="text" id="password-display" readonly placeholder="Sua senha aparecerá aqui">
+            <button id="copy-btn" title="Copiar senha">Copiar</button>
+        </div>
+
+        <div class="panel-personalizar">
+            <h2>Personalize sua senha</h2>
+            
+            <div class="grid-options">
+                <!-- Coluna 1: Número de caracteres -->
+                <div class="col">
+                    <label class="section-title">Número de caracteres</label>
+                    <div class="number-picker">
+                        <button type="button" id="minus-btn">-</button>
+                        <input type="number" id="length-input" min="1" max="50" value="12" readonly>
+                        <button type="button" id="plus-btn">+</button>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Características -->
+                <div class="col">
+                    <label class="section-title">Características da senha</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="uppercase" checked> Letras maiúsculas</label>
+                        <label><input type="checkbox" id="lowercase"> Letras minúsculas</label>
+                        <label><input type="checkbox" id="numbers"> Números</label>
+                        <label><input type="checkbox" id="symbols"> Símbolos</label>
+                    </div>
+                </div>
+
+                <!-- Coluna 3: Força da senha -->
+                <div class="col">
+                    <label class="section-title">Força da senha</label>
+                    <div class="strength-bar-bg">
+                        <div id="strength-bar" class="strength-bar"></div>
+                    </div>
+                    <div class="strength-labels">
+                        <span>Fraca</span>
+                        <span>Média</span>
+                        <span>Forte</span>
+                    </div>
+                    <div id="combinations-display" class="combinations">0</div>
+                </div>
+            </div>
+        </div>
+
+        <button id="generate-btn">
+            <img src="unlock.svg" alt="Cadeado" class="btn-icon">
+            Gerar Nova Senha
+        </button>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
